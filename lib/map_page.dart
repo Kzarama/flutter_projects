@@ -64,7 +64,7 @@ class _MyWidgetState extends State<MapComponent> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('data')),
+      appBar: AppBar(title: Text('Mapa')),
       body: GoogleMap(
         initialCameraPosition: _initialPosition,
         onMapCreated: (controller) => _controller = controller,

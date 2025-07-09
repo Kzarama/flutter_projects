@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:maps_flutter/map_component.dart';
-import 'package:maps_flutter/store_component.dart';
+import 'package:maps_flutter/home_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() async {
@@ -18,7 +17,10 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: isDarkMode ? ThemeData.dark() : ThemeData.light(),
-      home: StoreComponent(),
+      home: Scaffold(
+        appBar: AppBar(title: Text('Test app')),
+        body: HomePage(),
+      ),
     );
   }
 }
