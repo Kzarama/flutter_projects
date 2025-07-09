@@ -1,15 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:maps_flutter/map_component.dart';
+import 'package:maps_flutter/store_component.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
-  runApp(const MainApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+  bool darkMode = prefs.getBool('darkMode') ?? false;
+  runApp(MainApp(isDarkMode: darkMode));
 }
 
 class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+  final bool isDarkMode;
+  const MainApp({super.key, required this.isDarkMode});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: MapComponent());
+    return MaterialApp(
+      theme: isDarkMode ? ThemeData.dark() : ThemeData.light(),
+      home: StoreComponent(),
+    );
   }
 }
