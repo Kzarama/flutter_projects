@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:maps_flutter/routes.dart';
 
 class MyDrawer extends StatelessWidget {
-  const MyDrawer({super.key});
+  final String textParam;
+  const MyDrawer({super.key, required this.textParam});
 
   @override
   Widget build(BuildContext context) {
@@ -111,9 +113,13 @@ class MyDrawer extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.home, size: 30),
-        onPressed: () =>
-            Navigator.popUntil(context, (route) => route.settings.name == '/'),
+        onPressed: () => Navigator.pushNamedAndRemoveUntil(
+          context,
+          Routes.home,
+          (route) => false,
+        ),
       ),
+      body: Text(textParam),
     );
   }
 }
