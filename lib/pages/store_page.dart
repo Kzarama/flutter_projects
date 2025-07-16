@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:maps_flutter/layout.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class StoreComponent extends StatefulWidget {
@@ -41,14 +42,14 @@ class _StoreComponentState extends State<StoreComponent> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('Configuración')),
-      body: Padding(
+    return Layout(
+      title: 'Configuración',
+      child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             SwitchListTile(
-              title: Text('Modo oscuro'),
+              title: const Text('Modo oscuro'),
               value: _darkMode,
               onChanged: (darkMode) => setState(() {
                 _darkMode = darkMode;
@@ -57,7 +58,7 @@ class _StoreComponentState extends State<StoreComponent> {
             ),
             DropdownButtonFormField(
               value: _language,
-              items: [
+              items: const [
                 DropdownMenuItem(value: 'es', child: Text('Español')),
                 DropdownMenuItem(value: 'en', child: Text('English')),
               ],
@@ -67,7 +68,7 @@ class _StoreComponentState extends State<StoreComponent> {
                   _savePreferences('language', language);
                 }
               },
-              decoration: InputDecoration(label: Text('Idioma')),
+              decoration: const InputDecoration(label: Text('Idioma')),
             ),
             Text('Tamaño de la fuente ${_fontSize.toStringAsFixed(0)}'),
             Slider(

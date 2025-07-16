@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:maps_flutter/layout.dart';
 
 class MapComponent extends StatefulWidget {
   const MapComponent({super.key});
@@ -10,13 +11,13 @@ class MapComponent extends StatefulWidget {
 
 class _MyWidgetState extends State<MapComponent> {
   GoogleMapController? _controller;
-  final CameraPosition _initialPosition = CameraPosition(
+  CameraPosition _initialPosition = CameraPosition(
     target: LatLng(3.45472, -76.5338257),
     zoom: 18,
   );
 
   final Set<Marker> _markers = {
-    Marker(
+    const Marker(
       markerId: MarkerId('Initial'),
       position: LatLng(3.45472, -76.5338257),
       infoWindow: InfoWindow(title: 'Test'),
@@ -24,25 +25,25 @@ class _MyWidgetState extends State<MapComponent> {
   };
 
   void addMarker(LatLng latLng) async {
-    TextEditingController _textController = TextEditingController();
+    TextEditingController textController = TextEditingController();
 
     String? title = await showDialog<String>(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Agrega un nombre'),
+          title: const Text('Agrega un nombre'),
           content: TextField(
-            controller: _textController,
-            decoration: InputDecoration(hintText: 'Marcador'),
+            controller: textController,
+            decoration: const InputDecoration(hintText: 'Marcador'),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(null),
-              child: Text('Cancelar'),
+              child: const Text('Cancelar'),
             ),
             TextButton(
-              onPressed: () => Navigator.of(context).pop(_textController.text),
-              child: Text('Guardar'),
+              onPressed: () => Navigator.of(context).pop(textController.text),
+              child: const Text('Guardar'),
             ),
           ],
         );
@@ -63,9 +64,9 @@ class _MyWidgetState extends State<MapComponent> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('Mapa')),
-      body: GoogleMap(
+    return Layout(
+      title: 'Mapa',
+      child: GoogleMap(
         initialCameraPosition: _initialPosition,
         onMapCreated: (controller) => _controller = controller,
         mapType: MapType.satellite,
