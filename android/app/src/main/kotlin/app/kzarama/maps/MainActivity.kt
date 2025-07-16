@@ -1,4 +1,4 @@
-package com.example.maps_flutter
+package app.kzarama.maps
 
 import io.flutter.embedding.android.FlutterActivity
 
