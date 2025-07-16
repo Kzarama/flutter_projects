@@ -42,6 +42,7 @@ class _HomePageState extends State<HomePage> {
           navigateToRoute(Routes.listView, 'List view'),
           navigateToRoute(Routes.bottomNavigation, 'Bottom navigation'),
           navigateToRoute(Routes.colorPicker, 'Color picker'),
+          navigateToRoute(Routes.dialogs, 'Dialogs'),
         ],
       ),
     );
