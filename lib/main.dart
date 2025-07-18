@@ -15,10 +15,19 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: isDarkMode ? ThemeData.dark() : ThemeData.light(),
-      initialRoute: Routes.initialRoute,
-      routes: appRoutes,
+    return GestureDetector(
+      onTap: () {
+        final focus = FocusScope.of(context);
+        final focused = focus.focusedChild;
+        if (focused != null && !focused.hasPrimaryFocus) {
+          focused.unfocus();
+        }
+      },
+      child: MaterialApp(
+        theme: isDarkMode ? ThemeData.dark() : ThemeData.light(),
+        initialRoute: Routes.initialRoute,
+        routes: appRoutes,
+      ),
     );
   }
 }

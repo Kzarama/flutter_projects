@@ -4,6 +4,7 @@ import 'package:maps_flutter/pages/color_picker.dart';
 import 'package:maps_flutter/pages/dialogs.dart';
 import 'package:maps_flutter/pages/drawer.dart';
 import 'package:maps_flutter/pages/home_page.dart';
+import 'package:maps_flutter/pages/inputs_page.dart';
 import 'package:maps_flutter/pages/list_view.dart';
 import 'package:maps_flutter/pages/map_page.dart';
 import 'package:maps_flutter/pages/single_child_scroll_view.dart';
@@ -24,6 +25,7 @@ Map<String, WidgetBuilder> get appRoutes => {
   Routes.bottomNavigation: (_) => const MyBottonNavigation(),
   Routes.colorPicker: (_) => const ColorPicker(),
   Routes.dialogs: (_) => const Dialogs(),
+  Routes.inputs: (_) => const InputsPage(),
 };
 
 class Routes {
@@ -40,4 +42,5 @@ class Routes {
   static const bottomNavigation = '/bottomNavigation';
   static const colorPicker = '/colorPicker';
   static const dialogs = '/dialogs';
+  static const inputs = '/inputs';
 }

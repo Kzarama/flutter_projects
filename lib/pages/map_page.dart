@@ -24,6 +24,12 @@ class _MyWidgetState extends State<MapComponent> {
     ),
   };
 
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
   void addMarker(LatLng latLng) async {
     TextEditingController textController = TextEditingController();
 
