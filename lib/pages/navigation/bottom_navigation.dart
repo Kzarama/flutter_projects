@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:maps_flutter/pages/home_page.dart';
-import 'package:maps_flutter/pages/list_view.dart';
-import 'package:maps_flutter/pages/single_child_scroll_view.dart';
+import 'package:maps_flutter/pages/widgets/list_view.dart';
+import 'package:maps_flutter/pages/widgets/single_child_scroll_view.dart';
 
-class MyBottonNavigation extends StatefulWidget {
-  const MyBottonNavigation({super.key});
+class MyBottomNavigation extends StatefulWidget {
+  const MyBottomNavigation({super.key});
 
   @override
-  State<MyBottonNavigation> createState() => _MyBottonNavigationState();
+  State<MyBottomNavigation> createState() => _MyBottomNavigationState();
 }
 
-class _MyBottonNavigationState extends State<MyBottonNavigation> {
+class _MyBottomNavigationState extends State<MyBottomNavigation> {
   int _selectedIndex = 0;
 
   static const List<Widget> _pages = <Widget>[

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:maps_flutter/pages/consts/countries.dart';
-import 'package:maps_flutter/pages/models/country.dart';
+import 'package:maps_flutter/consts/countries.dart';
+import 'package:maps_flutter/models/country.dart';
 
 class MyTextField extends StatefulWidget {
   const MyTextField({super.key});

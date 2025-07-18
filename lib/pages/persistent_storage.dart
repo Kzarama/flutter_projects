@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:maps_flutter/layout.dart';
-import 'package:maps_flutter/pages/consts/store.dart';
-import 'package:maps_flutter/store_service.dart';
+import 'package:maps_flutter/consts/store.dart';
+import 'package:maps_flutter/services/store_service.dart';
 
-class StoreComponent extends StatefulWidget {
-  const StoreComponent({super.key});
+class PersistentStorage extends StatefulWidget {
+  const PersistentStorage({super.key});
 
   @override
-  State<StoreComponent> createState() => _StoreComponentState();
+  State<PersistentStorage> createState() => _PersistentStorageState();
 }
 
-class _StoreComponentState extends State<StoreComponent> {
+class _PersistentStorageState extends State<PersistentStorage> {
   bool _darkMode = false;
   String _language = 'es';
   double _fontSize = 16;
@@ -21,11 +21,17 @@ class _StoreComponentState extends State<StoreComponent> {
     _loadPreferences();
   }
 
-  _loadPreferences() {
-    setState(() async {
-      _darkMode = await StoreService.getStore<bool>(Store.darkMode, false);
-      _language = await StoreService.getStore<String>(Store.language, 'es');
-      _fontSize = await StoreService.getStore<double>(Store.fontSize, 16);
+  _loadPreferences() async {
+    final results = await Future.wait([
+      StoreService.getStore<bool>(Store.darkMode, false),
+      StoreService.getStore<String>(Store.language, 'es'),
+      StoreService.getStore<double>(Store.fontSize, 16),
+    ]);
+
+    setState(() {
+      _darkMode = results[0] as bool;
+      _language = results[1] as String;
+      _fontSize = results[2] as double;
     });
   }
 
@@ -68,6 +74,10 @@ class _StoreComponentState extends State<StoreComponent> {
                 _fontSize = fontSize;
                 StoreService.setStore(Store.fontSize, fontSize);
               }),
+            ),
+            Text(
+              'Tamaño de fuente: ${_fontSize.toStringAsFixed(0)}',
+              style: TextStyle(fontSize: _fontSize),
             ),
           ],
         ),

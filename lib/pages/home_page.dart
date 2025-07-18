@@ -25,7 +25,10 @@ class _HomePageState extends State<HomePage> {
                   (value ?? Colors.red) as Color,
                 ),
               ),
-          title: Text(title),
+          title: Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
           trailing: const Icon(Icons.arrow_right, color: Colors.red),
         );
 
@@ -36,16 +39,23 @@ class _HomePageState extends State<HomePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           navigateToRoute(Routes.map, 'Mapa'),
-          navigateToRoute(Routes.store, 'Store'),
+          navigateToRoute(Routes.store, 'Persistent storage'),
+          navigateToRoute(Routes.drawer, 'Drawer'),
           navigateToRoute(
-            Routes.drawer,
-            'Drawer',
-            'Drawer test argument route',
+            Routes.routeParams,
+            'Route params',
+            'Route params ex',
           ),
+          navigateToRoute(Routes.contextInfo, 'Context info'),
+          navigateToRoute(Routes.keyboardBehavior, 'Keyboard behavior'),
           navigateToRoute(Routes.singleChildScroll, 'Single child scroll view'),
           navigateToRoute(Routes.listView, 'List view'),
           navigateToRoute(Routes.bottomNavigation, 'Bottom navigation'),
-          navigateToRoute(Routes.colorPicker, 'Color picker'),
+          navigateToRoute(
+            Routes.infoReturnFromChildRoute,
+            'Info return from child',
+          ),
+          navigateToRoute(Routes.popScopeBackRoute, 'Pop scope'),
           navigateToRoute(Routes.dialogs, 'Dialogs'),
           navigateToRoute(Routes.inputs, 'Inputs'),
         ],

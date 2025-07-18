@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:maps_flutter/layout.dart';
-import 'package:maps_flutter/pages/dialogs/bottom_sheet.dart';
-import 'package:maps_flutter/pages/dialogs/confirm_dialog.dart';
-import 'package:maps_flutter/pages/dialogs/cupertino_dialog.dart';
-import 'package:maps_flutter/pages/dialogs/custom_dialog.dart';
+import 'package:maps_flutter/components/dialogs/bottom_sheet.dart';
+import 'package:maps_flutter/components/dialogs/confirm_dialog.dart';
+import 'package:maps_flutter/components/dialogs/cupertino_dialog.dart';
+import 'package:maps_flutter/components/dialogs/custom_dialog.dart';
 
 class Dialogs extends StatelessWidget {
   const Dialogs({super.key});

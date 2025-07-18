@@ -32,13 +32,7 @@ class MySingleChildScrollView extends StatelessWidget {
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: TextField(),
-                    ),
-                    ...listColors,
-                  ],
+                  children: [...listColors],
                 ),
               ),
             ),

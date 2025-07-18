@@ -41,8 +41,6 @@ class LayoutState extends State<Layout> {
           }
         },
       ),
-      floatingActionButtonLocation:
-          FloatingActionButtonLocation.miniStartDocked,
     );
   }
 }

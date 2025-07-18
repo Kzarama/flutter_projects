@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:maps_flutter/main_app.dart';
-import 'package:maps_flutter/pages/consts/store.dart';
-import 'package:maps_flutter/store_service.dart';
+import 'package:maps_flutter/consts/store.dart';
+import 'package:maps_flutter/services/store_service.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

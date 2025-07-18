@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:maps_flutter/extensions/screen_extension.dart';
 import 'package:maps_flutter/routes.dart';
 
 class MyDrawer extends StatelessWidget {
-  final String textParam;
-  const MyDrawer({super.key, required this.textParam});
+  const MyDrawer({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final screenSize = context.screenSize;
-
     return Scaffold(
       appBar: AppBar(title: const Text('Drawer')),
       drawer: Drawer(
@@ -122,21 +118,9 @@ class MyDrawer extends StatelessWidget {
           (route) => false,
         ),
       ),
-      body: Column(
-        children: [
-          Text(textParam, style: const TextStyle(fontSize: 30)),
-          Center(
-            child: Container(
-              width: screenSize.width / 2,
-              height: screenSize.height / 4,
-              color: Colors.red,
-              child: Text(
-                'width: ${screenSize.width}\nheight: ${screenSize.height}',
-              ),
-            ),
-          ),
-        ],
-      ),
+      floatingActionButtonLocation:
+          FloatingActionButtonLocation.miniStartDocked,
+      body: const Center(child: Text('Drawer')),
     );
   }
 }
