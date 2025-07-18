@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:maps_flutter/layout.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:maps_flutter/pages/consts/store.dart';
+import 'package:maps_flutter/store_service.dart';
 
 class StoreComponent extends StatefulWidget {
   const StoreComponent({super.key});
@@ -20,24 +21,12 @@ class _StoreComponentState extends State<StoreComponent> {
     _loadPreferences();
   }
 
-  _loadPreferences() async {
-    final prefs = await SharedPreferences.getInstance();
-    setState(() {
-      _darkMode = prefs.getBool('darkMode') ?? false;
-      _language = prefs.getString('language') ?? 'es';
-      _fontSize = prefs.getDouble('fontSize') ?? 16;
+  _loadPreferences() {
+    setState(() async {
+      _darkMode = await StoreService.getStore<bool>(Store.darkMode, false);
+      _language = await StoreService.getStore<String>(Store.language, 'es');
+      _fontSize = await StoreService.getStore<double>(Store.fontSize, 16);
     });
-  }
-
-  _savePreferences(String key, dynamic value) async {
-    final prefs = await SharedPreferences.getInstance();
-    if (value is bool) {
-      await prefs.setBool(key, value);
-    } else if (value is String) {
-      await prefs.setString(key, value);
-    } else if (value is double) {
-      await prefs.setDouble(key, value);
-    }
   }
 
   @override
@@ -53,7 +42,7 @@ class _StoreComponentState extends State<StoreComponent> {
               value: _darkMode,
               onChanged: (darkMode) => setState(() {
                 _darkMode = darkMode;
-                _savePreferences('darkMode', darkMode);
+                StoreService.setStore(Store.darkMode, darkMode);
               }),
             ),
             DropdownButtonFormField(
@@ -65,7 +54,7 @@ class _StoreComponentState extends State<StoreComponent> {
               onChanged: (language) {
                 if (language != null) {
                   setState(() => _language = language);
-                  _savePreferences('language', language);
+                  StoreService.setStore(Store.language, language);
                 }
               },
               decoration: const InputDecoration(label: Text('Idioma')),
@@ -77,7 +66,7 @@ class _StoreComponentState extends State<StoreComponent> {
               value: _fontSize,
               onChanged: (fontSize) => setState(() {
                 _fontSize = fontSize;
-                _savePreferences('fontSize', fontSize);
+                StoreService.setStore(Store.fontSize, fontSize);
               }),
             ),
           ],
