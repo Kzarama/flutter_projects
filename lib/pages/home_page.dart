@@ -37,7 +37,11 @@ class _HomePageState extends State<HomePage> {
         children: [
           navigateToRoute(Routes.map, 'Mapa'),
           navigateToRoute(Routes.store, 'Store'),
-          navigateToRoute(Routes.drawer, 'Drawer', 'Drawer test'),
+          navigateToRoute(
+            Routes.drawer,
+            'Drawer',
+            'Drawer test argument route',
+          ),
           navigateToRoute(Routes.singleChildScroll, 'Single child scroll view'),
           navigateToRoute(Routes.listView, 'List view'),
           navigateToRoute(Routes.bottomNavigation, 'Bottom navigation'),
