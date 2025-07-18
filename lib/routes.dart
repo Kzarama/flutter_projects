@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:maps_flutter/pages/counter_provider_inherited_widget.dart';
 import 'package:maps_flutter/pages/home_page.dart';
 import 'package:maps_flutter/pages/keybord_behavior.dart';
 import 'package:maps_flutter/pages/map_page.dart';
@@ -33,6 +34,7 @@ Map<String, WidgetBuilder> get appRoutes => {
   Routes.popScopeBackRoute: (_) => const PopScopeBackRoute(),
   Routes.dialogs: (_) => const Dialogs(),
   Routes.inputs: (_) => const InputsPage(),
+  Routes.counterProvider: (_) => const Counter(),
 };
 
 class Routes {
@@ -54,4 +56,5 @@ class Routes {
   static const popScopeBackRoute = '/pop-scope-back-route';
   static const dialogs = '/dialogs';
   static const inputs = '/inputs';
+  static const counterProvider = '/counter-provider';
 }

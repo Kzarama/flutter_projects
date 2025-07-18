@@ -35,30 +35,36 @@ class _HomePageState extends State<HomePage> {
     return Layout(
       title: 'Home',
       key: layoutKey,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          navigateToRoute(Routes.map, 'Mapa'),
-          navigateToRoute(Routes.store, 'Persistent storage'),
-          navigateToRoute(Routes.drawer, 'Drawer'),
-          navigateToRoute(
-            Routes.routeParams,
-            'Route params',
-            'Route params ex',
-          ),
-          navigateToRoute(Routes.contextInfo, 'Context info'),
-          navigateToRoute(Routes.keyboardBehavior, 'Keyboard behavior'),
-          navigateToRoute(Routes.singleChildScroll, 'Single child scroll view'),
-          navigateToRoute(Routes.listView, 'List view'),
-          navigateToRoute(Routes.bottomNavigation, 'Bottom navigation'),
-          navigateToRoute(
-            Routes.infoReturnFromChildRoute,
-            'Info return from child',
-          ),
-          navigateToRoute(Routes.popScopeBackRoute, 'Pop scope'),
-          navigateToRoute(Routes.dialogs, 'Dialogs'),
-          navigateToRoute(Routes.inputs, 'Inputs'),
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            navigateToRoute(Routes.map, 'Mapa'),
+            navigateToRoute(Routes.store, 'Persistent storage'),
+            navigateToRoute(Routes.drawer, 'Drawer'),
+            navigateToRoute(
+              Routes.routeParams,
+              'Route params',
+              'Route params ex',
+            ),
+            navigateToRoute(Routes.contextInfo, 'Context info'),
+            navigateToRoute(Routes.keyboardBehavior, 'Keyboard behavior'),
+            navigateToRoute(
+              Routes.singleChildScroll,
+              'Single child scroll view',
+            ),
+            navigateToRoute(Routes.listView, 'List view'),
+            navigateToRoute(Routes.bottomNavigation, 'Bottom navigation'),
+            navigateToRoute(
+              Routes.infoReturnFromChildRoute,
+              'Info return from child',
+            ),
+            navigateToRoute(Routes.popScopeBackRoute, 'Pop scope'),
+            navigateToRoute(Routes.dialogs, 'Dialogs'),
+            navigateToRoute(Routes.inputs, 'Inputs'),
+            navigateToRoute(Routes.counterProvider, 'Counter provider'),
+          ],
+        ),
       ),
     );
   }
